@@ -67,3 +67,5 @@ group :test do
   gem "selenium-webdriver"
 end
 gem "actiontext"
+
+gem "devise", "~> 5.0"

@@ -27,6 +27,9 @@
   </head>
 
   <body>
+
+  <%= render "layouts/navbar" %>
+  
      <% if flash[:notice] %>
       <div class="alert alert-success alert-dismissible fade show" role="alert">
         <%= flash[:notice] %>

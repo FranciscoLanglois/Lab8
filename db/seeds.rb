@@ -8,16 +8,20 @@
 #     MovieGenre.find_or_create_by!(name: genre_name)
 #   end
 
-
 Owner.destroy_all
 Pet.destroy_all
 Vet.destroy_all
 Appointment.destroy_all
 Treatment.destroy_all
+User.destroy_all
 
-owner1 = Owner.create!(first_name: "Juan", last_name: "Perez", email: "juan@test.com", phone: "123", address: "Calle 1")
-owner2 = Owner.create!(first_name: "Maria", last_name: "Lopez", email: "maria@test.com", phone: "456", address: "Calle 2")
-owner3 = Owner.create!(first_name: "Pedro", last_name: "Gomez", email: "pedro@test.com", phone: "789", address: "Calle 3")
+user1 = User.create!(email: "juan.lopez@test.com", password: "0000", password_confirmation: "0000", first_name: "Juan", last_name: "López", role: 0)
+user2 = User.create!(email: "pedro.perez@test.com", password: "1111", password_confirmation: "1111", first_name: "Pedro", last_name: "Pérez", role: 1)
+user3 = User.create!(email: "maria.gomez@test.com", password: "2222", password_confirmation: "2222", first_name: "María", last_name: "Gómez", role: 2)
+
+owner1 = Owner.create!(first_name: "Juan", last_name: "Pérez", email: "juan@test.com", phone: "123", address: "Calle 1")
+owner2 = Owner.create!(first_name: "María", last_name: "López", email: "maria@test.com", phone: "456", address: "Calle 2")
+owner3 = Owner.create!(first_name: "Pedro", last_name: "Gómez", email: "pedro@test.com", phone: "789", address: "Calle 3")
 
 pet1 = owner1.pets.create!(name: "Firulais", species: "dog", breed: "Labrador", date_of_birth: "2020-01-01", weight: 25)
 pet2 = owner1.pets.create!(name: "Michi", species: "cat", breed: "Siames", date_of_birth: "2021-01-01", weight: 5)
@@ -25,46 +29,14 @@ pet3 = owner2.pets.create!(name: "Bunny", species: "rabbit", breed: "Mini Lop", 
 pet4 = owner3.pets.create!(name: "Rocky", species: "dog", breed: "Bulldog", date_of_birth: "2019-01-01", weight: 20)
 pet5 = owner2.pets.create!(name: "Luna", species: "cat", breed: "Persa", date_of_birth: "2020-01-01", weight: 4)
 
-vet1 = Vet.create!(first_name: "Ana", last_name: "Martinez", email: "ana@vet.com", phone: "111", specialization: "General")
+vet1 = Vet.create!(first_name: "Ana", last_name: "Martínez", email: "ana@vet.com", phone: "111", specialization: "General")
 vet2 = Vet.create!(first_name: "Luis", last_name: "Rojas", email: "luis@vet.com", phone: "222", specialization: "Surgery")
 
-appt1 = Appointment.create!(pet: pet1, vet: vet1, date: Time.now, reason: "Checkup", status: "scheduled")
-appt2 = Appointment.create!(pet: pet2, vet: vet1, date: Time.now, reason: "Vaccination", status: "in_progress")
-appt3 = Appointment.create!(pet: pet3, vet: vet2, date: Time.now, reason: "Injury", status: "completed")
-appt4 = Appointment.create!(pet: pet4, vet: vet2, date: Time.now, reason: "Surgery", status: "completed")
-appt5 = Appointment.create!(pet: pet5, vet: vet1, date: Time.now, reason: "Skin issue", status: "cancelled")
-
-Treatment.create!(appointment: appt2, name: "Vaccine", medication: "Rabies", dosage: "1 dose", notes: "OK", administered_at: Time.now)
-Treatment.create!(appointment: appt3, name: "Pain Relief", medication: "Ibuprofen", dosage: "50mg", notes: "Monitor", administered_at: Time.now)
-Treatment.create!(appointment: appt4, name: "Surgery", medication: "Anesthesia", dosage: "Standard", notes: "Done", administered_at: Time.now)
-Treatment.create!(appointment: appt3, name: "Bandage", medication: "None", dosage: "-", notes: "Applied", administered_at: Time.now)
-Treatment.create!(appointment: appt2, name: "Follow-up", medication: "None", dosage: "-", notes: "Check later", administered_at: Time.now)
-
-
-Owner.destroy_all
-Pet.destroy_all
-Vet.destroy_all
-Appointment.destroy_all
-Treatment.destroy_all
-
-owner1 = Owner.create!(first_name: "Juan", last_name: "Perez", email: "juan@test.com", phone: "123", address: "Calle 1")
-owner2 = Owner.create!(first_name: "Maria", last_name: "Lopez", email: "maria@test.com", phone: "456", address: "Calle 2")
-owner3 = Owner.create!(first_name: "Pedro", last_name: "Gomez", email: "pedro@test.com", phone: "789", address: "Calle 3")
-
-pet1 = owner1.pets.create!(name: "Firulais", species: "dog", breed: "Labrador", date_of_birth: "2020-01-01", weight: 25)
-pet2 = owner1.pets.create!(name: "Michi", species: "cat", breed: "Siames", date_of_birth: "2021-01-01", weight: 5)
-pet3 = owner2.pets.create!(name: "Bunny", species: "rabbit", breed: "Mini Lop", date_of_birth: "2022-01-01", weight: 2)
-pet4 = owner3.pets.create!(name: "Rocky", species: "dog", breed: "Bulldog", date_of_birth: "2019-01-01", weight: 20)
-pet5 = owner2.pets.create!(name: "Luna", species: "cat", breed: "Persa", date_of_birth: "2020-01-01", weight: 4)
-
-vet1 = Vet.create!(first_name: "Ana", last_name: "Martinez", email: "ana@vet.com", phone: "111", specialization: "General")
-vet2 = Vet.create!(first_name: "Luis", last_name: "Rojas", email: "luis@vet.com", phone: "222", specialization: "Surgery")
-
-appt1 = Appointment.create!(pet: pet1, vet: vet1, date: Time.now, reason: "Checkup", status: "scheduled")
-appt2 = Appointment.create!(pet: pet2, vet: vet1, date: Time.now, reason: "Vaccination", status: "in_progress")
-appt3 = Appointment.create!(pet: pet3, vet: vet2, date: Time.now, reason: "Injury", status: "completed")
-appt4 = Appointment.create!(pet: pet4, vet: vet2, date: Time.now, reason: "Surgery", status: "completed")
-appt5 = Appointment.create!(pet: pet5, vet: vet1, date: Time.now, reason: "Skin issue", status: "cancelled")
+appointment1 = Appointment.create!(pet: pet1, vet: vet1, date: Time.now, reason: "Checkup", status: "scheduled")
+appointment2 = Appointment.create!(pet: pet2, vet: vet1, date: Time.now, reason: "Vaccination", status: "in_progress")
+appointmet3 = Appointment.create!(pet: pet3, vet: vet2, date: Time.now, reason: "Injury", status: "completed")
+appointment4 = Appointment.create!(pet: pet4, vet: vet2, date: Time.now, reason: "Surgery", status: "completed")
+appoinment5 = Appointment.create!(pet: pet5, vet: vet1, date: Time.now, reason: "Skin issue", status: "cancelled")
 
 treatment1 = Treatment.create!(
   appointment: appt2,
